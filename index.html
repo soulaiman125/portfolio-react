@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060a" />
+
+    <!-- Resolve theme before paint: stored choice → system preference → dark. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark");
+          var root = document.documentElement;
+          root.classList.remove("light", "dark");
+          root.classList.add(theme);
+          if (theme === "light") {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#ffffff");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>Soulaiman El Boti — Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Soulaiman El Boti — Junior Full Stack Developer building real-world web apps with React, Angular, Spring Boot, Node.js, Express, Python, PostgreSQL & MongoDB. Scalable REST APIs, secure auth, responsive UI."
+    />
+    <meta name="author" content="Soulaiman El Boti" />
+    <meta
+      name="keywords"
+      content="Soulaiman El Boti, Full Stack Developer, Junior Full Stack Developer, React, Angular, Spring Boot, Java, Node.js, Express, Python, REST API, PostgreSQL, MySQL, MongoDB, Docker, Morocco, Web Developer, Portfolio"
+    />
+    <link rel="canonical" href="https://soulaimanelboti.dev/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Soulaiman El Boti — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Building reliable, performant web products with clean code and thoughtful UI."
+    />
+    <meta property="og:image" content="/profile.jpg" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Soulaiman El Boti — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Building reliable, performant web products with clean code and thoughtful UI."
+    />
+    <meta name="twitter:image" content="/profile.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Soulaiman El Boti",
+        "jobTitle": "Junior Full Stack Developer",
+        "email": "mailto:soulaimanelboti@gmail.com",
+        "url": "https://soulaimanelboti.dev",
+        "sameAs": [
+          "https://github.com/soulaiman125",
+          "https://www.linkedin.com/in/%D8%B3%D9%84%D9%8A%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D9%88%D8%B7%D9%8A-a198a328b",
+          "https://www.instagram.com/elboti_soulaiman"
+        ],
+        "knowsAbout": ["React", "Angular", "Spring Boot", "Java", "Node.js", "Express.js", "Python", "REST APIs", "PostgreSQL", "MySQL", "MongoDB", "Docker", "Git"],
+        "knowsLanguage": ["Arabic", "English", "French"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
