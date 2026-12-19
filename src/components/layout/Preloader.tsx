@@ -1,13 +1,8 @@
 import { motion } from "framer-motion";
-import { profile } from "../../data/content";
 
-/** Premium intro overlay — initials reveal, then curtain lift. */
+
+/** Premium intro overlay — portrait reveal, then curtain lift. */
 export function Preloader() {
-  const initials = profile.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("");
-
   return (
     <motion.div
       className="fixed inset-0 z-[100] grid place-items-center bg-ink-950"
@@ -22,12 +17,10 @@ export function Preloader() {
         transition={{ duration: 1.4, times: [0, 0.4, 1] }}
         className="flex flex-col items-center gap-5"
       >
-        <div className="relative grid h-20 w-20 place-items-center rounded-2xl glass">
-          <span className="font-display text-2xl font-bold text-gradient-brand">
-            {initials}
-          </span>
+        <div className="relative grid h-20 w-20 place-items-center rounded-full glass">
+          <img src="/logo.svg" alt="" width="80" height="80" />
           <motion.span
-            className="absolute inset-0 rounded-2xl border border-brand-400/60"
+            className="absolute inset-0 rounded-full border border-brand-400/60"
             animate={{ scale: [1, 1.25], opacity: [0.7, 0] }}
             transition={{ duration: 1.2, repeat: Infinity, ease: "easeOut" }}
           />

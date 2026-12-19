@@ -15,11 +15,6 @@ export function Navbar() {
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
-  const initials = profile.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("");
-
   return (
     <>
       <motion.header
@@ -40,9 +35,7 @@ export function Navbar() {
             className="group flex items-center gap-3"
             aria-label="Back to top"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 font-display text-sm font-bold text-white">
-              {initials}
-            </span>
+            <img src="/logo.svg" alt="" width="40" height="40" className="rounded-full ring-2 ring-brand-400/60" />
             <span className="hidden font-display text-sm font-semibold tracking-wide text-fg sm:block">
               {profile.name}
             </span>
