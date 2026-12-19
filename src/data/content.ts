@@ -38,12 +38,7 @@ export const socials = [
   { label: "WhatsApp", icon: "whatsapp", href: "https://wa.me/212684905776" },
 ] as const;
 
-export const metrics = [
-  { value: 3, suffix: "", label: "Real-World Projects" },
-  { value: 7, suffix: "", label: "Certifications" },
-  { value: 10, suffix: "+", label: "Technologies Used" },
-  { value: 5, suffix: "", label: "Languages Spoken" },
-] as const;
+
 
 /* What recruiters scan first — concrete, outcome-focused capabilities. */
 export const capabilities = [
@@ -242,118 +237,102 @@ export const certificates: Certificate[] = [
   },
 ];
 
-export type ProjectStatus =
-  | "Production Ready"
-  | "Live"
-  | "Completed"
-  | "Academic Project"
-  | "In Progress";
-
-export type ProjectMetric = { label: string; value: string };
-
 export type Project = {
   title: string;
   category: string;
   description: string;
-  features: string[];
-  tech: string[];
-  architecture: string;
-  status: ProjectStatus;
-  year?: string;
-  icon: string; // IconName for the cover + category
-  featured?: boolean;
-  github?: string;
+  image: string;
+  repo?: string;
   demo?: string;
-  /** Optional screenshot path (e.g. "/projects/jumanmode.png").
-   *  When omitted, a designed placeholder frame is shown instead. */
-  image?: string;
-  accent: string; // tailwind gradient classes for the cover
-  metrics?: ProjectMetric[];
+  gallery?: { image: string; label: string }[];
 };
 
 export const projects: Project[] = [
   {
-    title: "Industrial Risk Management System",
-    category: "Full-Stack Web Platform · Final-Year Project (PFE)",
-    description:
-      "A web platform for industrial sites to monitor operational risks, log incidents, raise safety alerts, and generate compliance reports — built around secure role-based access and a real-time analytics dashboard.",
-    features: [
-      "Authentication & role-based authorization",
-      "Analytics dashboard with live KPIs",
-      "Risk tracking & assessment matrix",
-      "Incident management workflow",
-      "Automated alerts & notifications",
-      "Reporting & export module",
+    title: "EL HACHEMY PARFUM 46",
+    category: "Perfume boutique",
+    description: "Explore fragrances in French, Arabic or English, build a selection and send an inquiry on WhatsApp.",
+    image: "/projects/parfum.jpg",
+    gallery: [
+      { image: "/projects/parfum.jpg", label: "Storefront" },
+      { image: "/projects/catalogue.jpg", label: "Fragrance catalogue" },
+      { image: "/projects/bottle.jpg", label: "Product details" },
     ],
-    tech: ["React", "Spring Boot", "Java", "PostgreSQL", "REST API", "Spring Security"],
-    architecture: "Full-Stack · REST API · RBAC",
-    status: "Academic Project",
-    year: "2025",
-    icon: "shield",
-    featured: true,
-    github: "https://github.com/soulaiman125",
-    // demo: "https://…", // TODO: add a live/staging URL or a demo video link
-    // image: "/projects/risk-management.png", // TODO: drop a screenshot in public/projects/
-    accent: "from-violet-500/30 to-indigo-500/10",
-    metrics: [
-      { label: "Core Modules", value: "6" },
-      { label: "Architecture", value: "Full-Stack" },
-      { label: "Access Control", value: "Role-Based" },
-    ],
+  },
+  {
+    title: "AI Business OS",
+    category: "Business software",
+    description: "Manage customer relationships, prepare quotes and track invoices and payments across multiple companies.",
+    image: "/projects/business.jpg",
+    demo: "https://ai-business-os-web-two.vercel.app/",
+  },
+  {
+    title: "SmartInvoice Pro",
+    category: "Business software",
+    description: "Manage clients, send PDF invoices and track payments from one dashboard.",
+    image: "/projects/smart-invoice-pro-blush.jpg",
+    repo: "SmartInvoicePro",
+    demo: "https://smart-invoice-pro-blush.vercel.app/",
   },
   {
     title: "JUMANMODE",
-    category: "Luxury Fashion E-commerce",
-    description:
-      "A modern storefront for a luxury fashion brand, focused on elegant product presentation, a refined mobile-first experience, and a clean shopping flow that puts the brand identity first.",
-    features: [
-      "Luxury, brand-led UI/UX",
-      "Product showcase & catalog",
-      "Mobile-first responsive layout",
-      "Smooth, polished interactions",
-    ],
-    tech: ["React", "JavaScript", "CSS", "Responsive Design"],
-    architecture: "SPA · E-commerce UI",
-    status: "Production Ready",
-    year: "2024",
-    icon: "bag",
-    github: "https://github.com/soulaiman125",
-    // demo: "https://…", // TODO: add the live JUMANMODE URL
-    // image: "/projects/jumanmode.png",
-    accent: "from-fuchsia-500/30 to-rose-500/10",
-    metrics: [
-      { label: "Type", value: "E-commerce" },
-      { label: "Design", value: "Mobile-First" },
-      { label: "Focus", value: "Brand UX" },
-    ],
+    category: "E-commerce",
+    description: "Explore handcrafted Moroccan bags through a photo-led collection and shopping cart.",
+    image: "/projects/jumanmode.jpg",
+    repo: "JUMANMODE",
+    demo: "https://jumanmode.vercel.app/",
+  },
+  {
+    title: "Pixel Adventure",
+    category: "Browser game",
+    description: "Choose a hero and jump through 30 levels in a pixel-art platformer.",
+    image: "/projects/pixel-adventure-phi.jpg",
+    repo: "pixel-adventure",
+    demo: "https://pixel-adventure-phi.vercel.app/",
   },
   {
     title: "EL BOTI CLIM",
-    category: "HVAC & Industrial Services Website",
-    description:
-      "A professional corporate site for an HVAC company specializing in air conditioning, ventilation, and refrigeration — built to present services clearly, rank well in search, and convert visitors into qualified leads.",
-    features: [
-      "Professional company presentation",
-      "Services showcase",
-      "Contact & lead capture",
-      "SEO-optimized & fully responsive",
-    ],
-    tech: ["React", "Vite", "JavaScript", "CSS"],
-    architecture: "Corporate Site · SEO",
-    status: "Live",
-    year: "2024",
-    icon: "snowflake",
-    github: "https://github.com/soulaiman125",
-    // demo: "https://…", // TODO: add the live EL BOTI CLIM URL
-    // image: "/projects/el-boti-clim.png",
-    accent: "from-cyan-500/30 to-sky-500/10",
-    metrics: [
-      { label: "Type", value: "Corporate" },
-      { label: "Goal", value: "Lead-Gen" },
-      { label: "SEO", value: "Optimized" },
-    ],
+    category: "Industrial services",
+    description: "Browse HVAC installations in Tangier and request a quote for cooling or ventilation work.",
+    image: "/projects/el-boti-clim.jpg",
+    repo: "el-boti-clim",
+    demo: "https://el-boti-clim.vercel.app/",
+  },
+  {
+    title: "AI Recruitment Platform",
+    category: "Recruiting",
+    description: "Compare résumés with job requirements and review AI-assisted match scores alongside applications.",
+    image: "/projects/hire.jpg",
+    repo: "ai-recruitment-platform",
+  },
+  {
+    title: "Chahd Kids",
+    category: "E-commerce",
+    description: "An Arabic storefront for baby essentials with favorites, a shopping cart and WhatsApp inquiries.",
+    image: "/projects/chahd.jpg",
+    repo: "chahd.kids",
+  },
+  {
+    title: "Student Manager",
+    category: "Education",
+    description: "Add and update student records, including enrollment IDs, contact details and study programs.",
+    image: "/projects/school.jpg",
+    repo: "ProjectItergrationJS",
+  },
+  {
+    title: "Industrial Risk Management System",
+    category: "Final-year project",
+    description: "Assess industrial hazards, log incidents and monitor safety alerts with role-based dashboards.",
+    image: "/projects/risk.jpg",
   },
 ];
+
+export const metrics = [
+  { value: projects.length, suffix: "", label: "Real-World Projects" },
+  { value: 7, suffix: "", label: "Certifications" },
+  { value: 10, suffix: "+", label: "Technologies Used" },
+  { value: 5, suffix: "", label: "Languages Spoken" },
+] as const;
 
 export type Language = {
   name: string;
